@@ -1,0 +1,44 @@
+{
+  "harmonize": {
+    "artifacts": {},
+    "from": "claude",
+    "ops": [
+      {
+        "from": "claude",
+        "op": "share",
+        "path": ".claude/skills/datastar",
+        "to": ".agents/skills/datastar"
+      },
+      {
+        "from": "claude",
+        "op": "share",
+        "path": ".claude/skills/datastar-wordpress",
+        "to": ".agents/skills/datastar-wordpress"
+      }
+    ],
+    "references": false,
+    "rules": "pure",
+    "version": 1
+  },
+  "skills": {
+    "datastar": {
+      "answers": {},
+      "files": {
+        "SKILL.md": "285ad9f561636485194bb2b77bafa3addcf8fa9dc892e78109651a5b93da5157",
+        "references/actions.md": "354d3fd5a15b9c4d6c749da02d8f1b0dbe57ff76fe4f6e99b2e788365f5561bc",
+        "references/attributes.md": "acb52593e7d0328dc88cd79dcd3b7345e9c40d42549ca92f5a94b8ea2706a013",
+        "references/sse.md": "1b38c630461c27d70361fe29c5fdf26c412b8350659bbcecdc4b5059c1219a5c"
+      },
+      "path": ".claude/skills/datastar",
+      "ref": "0.10.0",
+      "renderedHash": "d416a4ca19cdeb0c3a2b937af48aa233d16408ff1126cd6879f42eaf738bdacf",
+      "secrets": [],
+      "sha": "local:54e3376c0daca601d3cc7236fdd7071802ad6a9b7840b982e5a970993bb6cae8",
+      "skillPath": "skills/datastar",
+      "source": "qol-mini",
+      "sourceType": "local",
+      "templateHash": "ef96d2600447ac011aab4bef9bc58d844fae61fc5b742744db5ec612f40b38b9"
+    }
+  },
+  "version": 1
+}

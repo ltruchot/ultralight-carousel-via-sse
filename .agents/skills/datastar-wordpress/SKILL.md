@@ -10,6 +10,9 @@ Cette skill ne réécrit pas WordPress. `wp-plugin-development`,
 Settings API, la désinstallation et les règles du dépôt officiel. Ici, uniquement ce qui naît de
 la rencontre des deux — c'est-à-dire tout ce qu'aucune des deux documentations ne dit.
 
+L'API Datastar seule (attributs, modificateurs, options des actions, événements SSE, morph) est
+dans la skill partagée `datastar`, installée par `qol-mini` et jamais éditée ici.
+
 > Tout ce qui est marqué **mesuré** l'a été le 31/08/2026 sur le clone iso-production
 > (WordPress 7.1, PHP 8.4, Apache), avec le bundle Datastar **v1.0.3** et le SDK PHP **1.0.1**.
 
@@ -364,8 +367,10 @@ n'appellent pas la même API, ce que seul le bundle dit :
 Lu dans `datastar-1.0.3.js` : `let l = p; if (o) { const f = p.querySelector(o); if (f) l = f; }`
 puis `yt(l) ? l.startViewTransition(...) : ...`, avec `yt = e => "startViewTransition" in e`. C'est
 donc bien l'API **scopée** quand le sélecteur désigne un élément, avec repli silencieux si le
-navigateur ne la connaît pas. Côté serveur, les en-têtes `datastar-use-view-transition` et
-`datastar-selector` donnent la même chose pour une réponse HTML.
+navigateur ne la connaît pas. Ce chemin scopé est celui d'un événement SSE
+(`viewTransitionSelector`). Pour une réponse `text/html`, la source v1.0.4 ne lit que les
+en-têtes `datastar-selector`, `datastar-mode` et `datastar-use-view-transition` : aucun
+sélecteur de transition, donc une transition sur tout le document (lu, non mesuré).
 
 **Ce que ça change, et ce que ça ne change pas.** Si le changement vient d'un **patch serveur**, on
 peut demander une transition de vue propre et scopée : c'est la bonne solution, et elle ne casse

@@ -13,7 +13,11 @@ node_modules/
 # Agent scaffolding: instructions for the assistant that maintains this
 # repository, and their lock file. Not part of the plugin, and kept out of the
 # ZIP by .distignore as well -- both files, or one day one of them ships.
-/.agents/
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/datastar/
+!/.agents/skills/datastar-wordpress/
 /skills-lock.json
 /.claude/skills/wp-plugin-development
 
